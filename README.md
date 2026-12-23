@@ -8,6 +8,7 @@ Goal: turn the HTML demo UI into a live demo backed by Databricks Lakebase and U
 | [docs/02_meeting_findings.md](docs/02_meeting_findings.md) | UI flow, E1-E16 events and requirements from the demo call |
 | [docs/03_architecture_and_tech_stack.md](docs/03_architecture_and_tech_stack.md) | Architecture, tech stack, design principles |
 | [docs/04_phased_plan.md](docs/04_phased_plan.md) | Phases 0-6, status, decisions needed, access needed |
+| [docs/05_handoff_prompt.md](docs/05_handoff_prompt.md) | Summary and a ready-to-paste prompt to continue in a new Copilot session |
 | [TCT_Data_Model.md](TCT_Data_Model.md) | Table-by-table data model, hero seed reconciliation, open items |
 
 | Folder | Content |

@@ -142,7 +142,7 @@ CREATE TABLE IF NOT EXISTS ops.workflow_run_live (
   workflow_run_id text PRIMARY KEY,
   alert_id        text NOT NULL REFERENCES ops.alert_live (alert_id) ON DELETE CASCADE,
   decision_id     text REFERENCES ops.decision_live (decision_id),
-  status          text NOT NULL CHECK (status IN ('RUNNING', 'COMPLETED', 'FAILED', 'CANCELLED')),
+  status          text NOT NULL CHECK (status IN ('RUNNING', 'COMPLETED', 'COMPLETED_OVERRIDE', 'FAILED', 'CANCELLED')),
   started_ts      timestamptz,
   completed_ts    timestamptz
 );
@@ -152,7 +152,7 @@ CREATE TABLE IF NOT EXISTS ops.workflow_task_live (
   workflow_run_id text NOT NULL REFERENCES ops.workflow_run_live (workflow_run_id) ON DELETE CASCADE,
   seq             smallint NOT NULL,
   task_name       text NOT NULL,
-  channel         text CHECK (channel IN ('API', 'EMAIL', 'TEAMS', 'SLACK', 'DRIVER_APP')),
+  channel         text CHECK (channel IN ('API', 'EMAIL', 'TEAMS', 'SLACK', 'DRIVER_APP', 'DB')),
   target          text,
   actor_agent     text,
   status          text NOT NULL CHECK (status IN ('PENDING', 'RUNNING', 'DONE', 'FAILED', 'SKIPPED')),

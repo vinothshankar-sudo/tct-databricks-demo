@@ -9,6 +9,15 @@ FastAPI backend for the Databricks App. Endpoints:
 | `GET /api/ops/alerts` | Live alerts from Lakebase `ops.alert_live` |
 | `GET /api/stream` | SSE stub (`hello`, then `heartbeat`); agent messages later |
 
+## Agent layer, increment 1 (no LLM yet)
+
+`app/tct/`: `state_machine.py` (alert states, approver tiers), `tools.py` (deterministic utilization, scenario, guardrail, fleet, weather and task tools), `repo.py` (Lakebase ops access), `service.py` (propose / decide: APPROVED runs the workflow, OVERRIDDEN logs the reason and leaves the plan unchanged), `sync.py` (ops to UC `agentic.*` MERGE), `seeding.py` (reset / inject).
+
+```bash
+.venv/bin/pip install pytest && .venv/bin/python -m pytest tests -q          # 11 tests, no workspace needed
+DATABRICKS_CONFIG_PROFILE=tct-dev .venv/bin/python scripts/integration_check.py approve   # or override; dev workspace
+```
+
 ## Run locally
 
 ```bash

@@ -5,7 +5,7 @@ import json
 import re
 from datetime import datetime, timezone
 
-from . import seeding, service, tools
+from . import tracing, seeding, service, tools
 
 SYSTEM = ("You are the {agent} agent in a logistics control tower. Write one or two plain sentences addressed to the "
           "{to} agent. Use only the facts given. Do not add or compute any number. Do not use dashes as pauses.")
@@ -107,24 +107,33 @@ def run_agents(repo, facts: dict, llm, model_name: str, alert_id: str, clock=lam
         repo.insert_run({"run_id": run_id, "alert_id": alert_id, "started_ts": clock(), "ended_ts": None,
                          "status": "RUNNING", "model_name": model_name, "mlflow_trace_id": None})
         service.move(repo, alert_id, "ANALYSING", "Supervisor", clock)
-    scenarios = tools.compute_scenarios(facts)
-    steps = build_steps(facts, scenarios)
-    for seq, step in enumerate(steps, 1):
-        text, used = _llm_text(llm, step)
-        repo.insert_message({"message_id": f"MSG-{key}-{run_id[-6:]}-{seq:02d}", "run_id": run_id, "seq": seq,
-                             "message_ts": clock(), "from_agent": step["from"], "to_agent": step["to"],
-                             "label": step["label"], "message_text": text})
-        pause()
-    findings, evidence = build_rca(facts, steps)
-    with repo.transaction():
-        for rank, (ft, title, detail, src) in enumerate(findings, 1):
-            repo.insert_finding({"alert_id": alert_id, "rank": rank, "finding_type": ft, "title": title, "detail": detail, "signal_source": src})
-        for system, label, value in evidence:
-            repo.insert_evidence({"alert_id": alert_id, "system": system, "label": label, "value": value})
-        for s in scenarios:
-            repo.upsert_scenario({**s, "computed_by_run_id": run_id, "params_json": None})
-        service.move(repo, alert_id, "SOLUTION_READY", "Supervisor", clock)
-        repo.update_run(run_id, ended_ts=clock(), status="COMPLETED")
+    with tracing.span("tct.agent_run", "AGENT", inputs={"alert_id": alert_id, "run_id": run_id, "model": model_name}) as root:
+        if root["trace_id"]:
+            repo.update_run(run_id, mlflow_trace_id=root["trace_id"])
+        with tracing.span("tool.compute_scenarios", inputs={"alert_id": alert_id}) as t:
+            scenarios = tools.compute_scenarios(facts)
+            t["outputs"] = [{k: sc[k] for k in ("scenario_id", "pallets", "utilization_pct", "net_vs_baseline_usd")} for sc in scenarios]
+        steps = build_steps(facts, scenarios)
+        for seq, step in enumerate(steps, 1):
+            with tracing.span(f"agent.{step['from']} -> {step['to']}", "LLM", inputs=step["payload"]) as t:
+                text, used = _llm_text(llm, step)
+                t["outputs"] = {"text": text, "llm_text_used": used, "label": step["label"]}
+            repo.insert_message({"message_id": f"MSG-{key}-{run_id[-6:]}-{seq:02d}", "run_id": run_id, "seq": seq,
+                                 "message_ts": clock(), "from_agent": step["from"], "to_agent": step["to"],
+                                 "label": step["label"], "message_text": text})
+            pause()
+        with tracing.span("tool.build_rca") as t:
+            findings, evidence = build_rca(facts, steps)
+            t["outputs"] = [f[1] for f in findings]
+        with repo.transaction():
+            for rank, (ft, title, detail, src) in enumerate(findings, 1):
+                repo.insert_finding({"alert_id": alert_id, "rank": rank, "finding_type": ft, "title": title, "detail": detail, "signal_source": src})
+            for system, label, value in evidence:
+                repo.insert_evidence({"alert_id": alert_id, "system": system, "label": label, "value": value})
+            for s in scenarios:
+                repo.upsert_scenario({**s, "computed_by_run_id": run_id, "params_json": None})
+            service.move(repo, alert_id, "SOLUTION_READY", "Supervisor", clock)
+            repo.update_run(run_id, ended_ts=clock(), status="COMPLETED")
     return run_id
 
 

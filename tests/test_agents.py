@@ -51,3 +51,11 @@ def test_analysed_alert_flows_into_approval(repo, facts, clock):
     service.move(repo, "EX-101", "SIMULATING", "coordinator", clock)
     service.propose(repo, facts, "SC-EX101-A", "Transportation coordinator", clock=clock)
     assert service.decide(repo, facts, "EX-101", MGR, "APPROVED", None, clock)["decision"] == "APPROVED"
+
+
+def test_tracing_is_noop_without_setup(repo, facts, clock):
+    from tct import tracing
+    fresh(repo)
+    with tracing.span("x") as t:
+        t["outputs"] = 1
+    assert t["trace_id"] is None

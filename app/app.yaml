@@ -11,3 +11,9 @@ env:
     value: databricks_postgres
   - name: LLM_ENDPOINT
     value: databricks-meta-llama-3-3-70b-instruct
+  - name: MLFLOW_EXPERIMENT_NAME
+    value: /Users/vinoth.shankar@tigeranalytics.com/tct-demo-traces-uc
+  - name: MLFLOW_TRACE_UC_SCHEMA
+    value: tct_demo.traces
+  - name: MLFLOW_TRACING_SQL_WAREHOUSE_ID
+    value: 611f911233fa6c9f

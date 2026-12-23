@@ -14,7 +14,7 @@ from pydantic import BaseModel
 
 import clients
 import config
-from tct import agents, seeding, service, sync, tools
+from tct import agents, seeding, service, sync, tools, tracing
 from tct.repo import PgRepo
 from tct.state_machine import GuardrailViolation, InvalidTransition, NotAuthorised
 
@@ -72,6 +72,9 @@ def alerts(limit: int = Query(50, ge=1, le=200)):
         return {"alerts": clients.query_ops("SELECT * FROM ops.alert_live ORDER BY alert_id LIMIT %s", (limit,))}
     except Exception as exc:
         raise HTTPException(503, f"Lakebase unavailable: {str(exc)[:200]}")
+
+
+tracing.setup()
 
 
 def repo() -> PgRepo:

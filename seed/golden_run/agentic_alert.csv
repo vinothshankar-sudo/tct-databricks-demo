@@ -1,0 +1,2 @@
+alert_id,load_id,alert_type,severity,region,origin_name,destination_name,headline,detail,exposure_usd,otif_fine_usd,lost_sales_usd,track_event_code,owner_role,approval_tier,guardrail_id,detected_ts,resolved_ts,status
+EX-101,LOAD-WE-9014,late_promo_gap,critical,Western Europe,Rotterdam,Carrefour Warsaw,"Late promo: factory 15:00 -> 17:00, truck 61% full",380 Doritos Nacho Promo Pac cases would be left on the dock,3840,2200,1640,E3,Coordinator,2,GR-4,2026-12-21T00:18:00+01:00,2026-12-21T00:26:00+01:00,RESOLVED

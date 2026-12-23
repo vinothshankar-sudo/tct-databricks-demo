@@ -1,0 +1,2 @@
+load_id,plan_version,origin_site_id,dest_site_id,carrier_id,equipment_id,driver_id,plan_status,planned_load_creation_ts,load_created_ts,plan_locked_ts,planned_slot_ts,planned_arrival_ts,planned_pallets,planned_cases,planned_weight_kg,planned_volume_m3,planned_equipment_type,distance_km,planned_freight_usd,drop_count
+LOAD-WE-9014,2,NL-RTM-F1,PL-WAW-CRF1,CAR-PEP-FLEET-EU,EQ-FLT-0418,DRV-MK-0412,PLANNED,2026-12-21T00:26:00+01:00,2026-12-21T00:26:00+01:00,2026-12-21T00:26:00+01:00,2026-12-21T17:00:00+01:00,2026-12-22T13:00:00+01:00,27,1480,17120.0,99.936,53ft Dry Van,1090,1950,1

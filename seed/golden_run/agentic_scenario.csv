@@ -1,0 +1,4 @@
+scenario_id,alert_id,scenario_name,is_recommended,risk_label,carrier_id,equipment_id,pallets,cases_on_truck,weight_kg,utilization_pct,depart_ts,arrival_delay_h,cases_delivered_on_time,otif_fine_usd,cancel_cost_usd,incremental_cost_usd,lost_sales_usd,direct_cost_usd,net_vs_baseline_usd,ui_headline_usd
+SC-EX101-A,EX-101,Own-fleet swap + trip clubbing,True,AI recommended,CAR-PEP-FLEET-EU,EQ-FLT-0418,27,1480,17120.0,91,2026-12-21T17:00:00+01:00,2,380,0,500,100,0,600,1600,1600
+SC-EX101-B,EX-101,Keep 3PL as planned,False,Baseline,CAR-ET-BENELUX,EQ-ET-5521,18,1100,11420.0,61,2026-12-21T15:00:00+01:00,0,0,2200,0,0,1640,2200,0,-2200
+SC-EX101-C,EX-101,Next-day dispatch,False,High OTIF risk,CAR-ET-BENELUX,EQ-ET-5521,28,1430,17600.0,92,2026-12-22T15:00:00+01:00,24,0,2200,0,0,1640,2200,0,-2200

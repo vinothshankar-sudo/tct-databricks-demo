@@ -1,0 +1,4 @@
+task_id,workflow_run_id,seq,task_name,channel,target,actor_agent,status,started_ts,completed_ts,result_note
+TSK-EX101-01,WF-EX101-001,1,Log override reason,DB,agentic.decision,Execution agent,DONE,2026-12-21T00:27:10+01:00,2026-12-21T00:27:11+01:00,Override reason stored with manager id
+TSK-EX101-02,WF-EX101-001,2,Keep load plan unchanged,DB,core.fact_load,Execution agent,DONE,2026-12-21T00:27:12+01:00,2026-12-21T00:27:13+01:00,No change to LOAD-WE-9014 v1
+TSK-EX101-03,WF-EX101-001,3,Notify coordinator of override,TEAMS,Transportation coordinator,Execution agent,DONE,2026-12-21T00:27:20+01:00,2026-12-21T00:27:21+01:00,"Exposure $3,840 stays open; OTIF fine expected"

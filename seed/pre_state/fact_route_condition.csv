@@ -1,0 +1,3 @@
+route_id,origin_site_id,dest_site_id,as_of_ts,weather_status,traffic_index,note
+RC-RTM-WAW-0021,NL-RTM-F1,PL-WAW-CRF1,2026-12-21T00:21:00+01:00,NORMAL,1.0,No weather alarm; traffic forecast normal
+RC-MUM-BLR-0000,IN-MUM-W1,IN-BLR-D1,2026-12-21T00:00:00+01:00,MONSOON_RAIN,1.25,Heavy rain on route

@@ -1,0 +1,2 @@
+workflow_run_id,alert_id,decision_id,status,started_ts,completed_ts
+WF-EX101-001,EX-101,DEC-EX101-001,COMPLETED,2026-12-21T00:26:00+01:00,2026-12-21T00:33:00+01:00

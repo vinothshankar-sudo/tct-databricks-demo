@@ -1,0 +1,6 @@
+sku_id,sku_name,brand,category,is_promo,is_obsolete,cases_per_pallet,pieces_per_case,case_weight_kg,case_volume_m3
+SKU-LAYS-CLS-130,Lay's Classic 130g,Lay's,Salty snacks,False,False,60,12,10.5,0.062
+SKU-LAYS-PAP-130,Lay's Paprika 130g,Lay's,Salty snacks,False,False,60,12,10.5,0.062
+SKU-DOR-NCH-100,Doritos Nacho Cheese 100g,Doritos,Salty snacks,False,False,65,20,10.0,0.0572
+SKU-DOR-NCH-PROMO,Doritos Nacho Promo Pac,Doritos,Salty snacks,True,False,42.5,24,15.0,0.0868
+SKU-LAYS-CLS-OLD,Lay's Classic 130g (legacy pack),Lay's,Salty snacks,False,True,60,12,10.5,0.062

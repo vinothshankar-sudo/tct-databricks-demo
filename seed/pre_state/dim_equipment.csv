@@ -1,0 +1,3 @@
+equipment_id,equipment_type,carrier_id,unit_number,capacity_pallets,capacity_weight_kg,capacity_volume_m3,home_site_id
+EQ-ET-5521,53ft Dry Van,CAR-ET-BENELUX,ET-5521,30,24000,110.0,NL-RTM-F1
+EQ-FLT-0418,53ft Dry Van,CAR-PEP-FLEET-EU,FLT-NL-0418,30,24000,110.0,NL-RTM-F1

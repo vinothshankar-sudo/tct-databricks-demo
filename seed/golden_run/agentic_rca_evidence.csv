@@ -1,0 +1,4 @@
+alert_id,system,label,value
+EX-101,SAP order,Customer order,Carrefour Poland promo: 380 cases Doritos Nacho Promo Pac
+EX-101,SAP delivery,Factory dispatch,"15:00 -> 17:00, changed after the plan freeze"
+EX-101,TMS plan,Load,LOAD-WE-9014 locked to EuroTrans 15:00

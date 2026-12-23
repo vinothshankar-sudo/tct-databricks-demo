@@ -1,0 +1,2 @@
+tender_id,load_id,plan_version,carrier_id,tender_seq,tender_ts,response_ts,response,on_time,rate_usd,cancellation_fee_usd
+TND-9014-1,LOAD-WE-9014,1,CAR-ET-BENELUX,1,2026-12-20T23:45:00+01:00,2026-12-20T23:52:00+01:00,ACCEPTED,True,1850,

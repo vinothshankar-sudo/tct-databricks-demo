@@ -1,0 +1,7 @@
+alert_id,load_id,alert_type,severity,region,origin_name,destination_name,headline,detail,exposure_usd,otif_fine_usd,lost_sales_usd,track_event_code,owner_role,approval_tier,guardrail_id,detected_ts,resolved_ts,status
+EX-105,,eta_slip,critical,India,Mumbai,Bengaluru,"Monsoon rain slowing truck, ETA +45 min",E12 in transit; delivery 20:00 IST,3420,,,E12,Coordinator,1,GR-1,2026-12-20T20:00:00+01:00,,OPEN
+EX-107,,pod_short,warn,MENA,Riyadh,Jeddah,"42 Lay's cases short on ePOD (2,248 of 2,290)",E14 proof of delivery; dock 14:00 AST,1680,,,E14,Coordinator,1,,2026-12-20T21:30:00+01:00,,OPEN
+EX-102,,carrier_cancelled,critical,India,Pune,Mumbai,"Primary carrier cancelled, +28% spot rate risk",Manager approved a backup carrier from the route guide (GR-5),4280,,,E5,Manager,2,GR-5,2026-12-20T22:00:00+01:00,2026-12-20T22:40:00+01:00,RESOLVED
+EX-098,,low_utilization,warn,Western Europe,Leicester,Birmingham,Partial load at 58%,Agent consolidated with a same-lane load; coordinator approved (GR-3),1950,,,E3,Coordinator,1,GR-3,2026-12-20T17:00:00+01:00,2026-12-20T17:30:00+01:00,RESOLVED
+EX-094,,eta_slip,warn,MENA,Dubai,Abu Dhabi,ETA slip auto-notified,Closed this week,1700,,,E12,Agent,0,GR-1,2026-12-19T11:00:00+01:00,2026-12-19T11:05:00+01:00,RESOLVED
+EX-091,,tender_rejected,warn,Western Europe,Frankfurt,Lyon,Re-tendered to next carrier,Closed this week,2150,,,E4,Agent,0,GR-2,2026-12-18T09:00:00+01:00,2026-12-18T09:10:00+01:00,RESOLVED

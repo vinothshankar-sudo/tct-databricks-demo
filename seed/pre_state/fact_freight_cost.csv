@@ -1,0 +1,2 @@
+cost_id,load_id,plan_version,cost_type,amount_usd,currency_note,posted_ts
+FC-9014-1,LOAD-WE-9014,1,BASE_FREIGHT,1850,USD,2026-12-20T23:52:00+01:00

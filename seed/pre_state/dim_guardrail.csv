@@ -1,0 +1,6 @@
+guardrail_id,guardrail_name,alert_type,approval_tier,cost_limit_usd,condition_text,is_active
+GR-1,Proactive ETA notification,eta_slip,0,0,Notify DC receiving and customer 30-45 min ahead,True
+GR-2,Auto re-tender within routing guide,tender_rejected,0,150,"Contracted carrier only, cost delta <= $150",True
+GR-3,Same-lane load consolidation,low_utilization,1,2000,Both delivery windows still met,True
+GR-4,Own-fleet swap replacing a 3PL load,late_promo_gap,2,1500,Net benefit > 0; customer delay within accepted window; donor STO has no shortage,True
+GR-5,Backup carrier from routing guide,carrier_cancelled,2,5000,Manager approves spot premium,True

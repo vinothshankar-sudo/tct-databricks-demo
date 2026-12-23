@@ -1,0 +1,7 @@
+message_id,run_id,seq,message_ts,from_agent,to_agent,label,message_text
+MSG-EX101-01,RUN-EX101-001,1,2026-12-21T00:18:00+01:00,Order capture,Shipment planning,Gap detected,380 promo cases miss the 15:00 truck. Trailer would run 61% full.
+MSG-EX101-02,RUN-EX101-001,2,2026-12-21T00:19:00+01:00,Shipment planning,Trip scheduling,Constraint,No later Rotterdam -> Warsaw trip tomorrow. I need another truck.
+MSG-EX101-03,RUN-EX101-001,3,2026-12-21T00:20:00+01:00,Trip scheduling,Shipment planning,Option found,EuroTrans is past its cut-off: cancelling costs $500. Our own 53ft van is booked on a Rotterdam -> Amsterdam transfer.
+MSG-EX101-04,RUN-EX101-001,4,2026-12-21T00:20:30+01:00,Shipment planning,Inventory & yard,Checking,Can the Amsterdam transfer wait?
+MSG-EX101-05,RUN-EX101-001,5,2026-12-21T00:21:00+01:00,Inventory & yard,Shipment planning,Verified,"Yes: it is an obsolescence move, zero shortage for up to 3 days. Yard B is open at 17:00 and driver M. Kowalski is free."
+MSG-EX101-06,RUN-EX101-001,6,2026-12-21T00:22:00+01:00,Shipment planning,Scenario engine,Plan ready,"Recommend: cancel 3PL, load the own-fleet van at 17:00 with all 1,480 cases. Net +$1,600. Simulate it against next-day and keep-3PL."

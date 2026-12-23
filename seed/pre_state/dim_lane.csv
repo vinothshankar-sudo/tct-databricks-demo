@@ -1,0 +1,3 @@
+lane_id,origin_site_id,dest_site_id,distance_km,standard_transit_h
+LANE-RTM-WAW,NL-RTM-F1,PL-WAW-CRF1,1090,20.0
+LANE-RTM-AMS,NL-RTM-F1,NL-AMS-W1,78,1.5

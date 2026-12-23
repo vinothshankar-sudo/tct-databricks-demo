@@ -1,0 +1,5 @@
+alert_id,saving_usd,avoided_lost_sales_usd,calculated_ts,basis
+EX-102,4280,0,2026-12-20T22:40:00+01:00,Avoided spot premium and OTIF fine
+EX-098,1950,0,2026-12-20T17:30:00+01:00,Truck saved by consolidation
+EX-094,1700,0,2026-12-19T11:05:00+01:00,Detention avoided
+EX-091,2150,0,2026-12-18T09:10:00+01:00,Premium avoided

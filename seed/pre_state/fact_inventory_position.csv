@@ -1,0 +1,4 @@
+site_id,sku_id,as_of_ts,on_hand_cases,days_of_cover,shortage_flag,note
+NL-AMS-W1,SKU-LAYS-CLS-130,2026-12-21T00:00:00+01:00,6200,11.0,False,Zero shortage for up to 3 days if transfer is delayed
+NL-AMS-W1,SKU-LAYS-CLS-OLD,2026-12-21T00:00:00+01:00,2400,30.0,False,"Legacy pack, transfer triggered by obsolescence request"
+PL-WAW-CRF1,SKU-DOR-NCH-PROMO,2026-12-21T00:00:00+01:00,0,0.0,False,Promo launches D+1 09:00; stock must arrive before launch

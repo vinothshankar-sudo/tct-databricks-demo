@@ -1,0 +1,2 @@
+sto_id,load_id,from_site_id,to_site_id,sku_id,cases,reason,priority,max_delay_days,planned_ts,status
+STO-4600078812,LOAD-WE-9022,NL-RTM-F1,NL-AMS-W1,SKU-LAYS-CLS-OLD,1200,OBSOLESCENCE,LOW,3,2026-12-21T16:00:00+01:00,PLANNED

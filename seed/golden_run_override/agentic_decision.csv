@@ -1,0 +1,2 @@
+decision_id,alert_id,scenario_id,proposed_by_role,proposed_ts,sim_factory_ready_ts,sim_customer_delay_h,approver_role,decision,reason,decided_ts,guardrail_id
+DEC-EX101-001,EX-101,SC-EX101-A,Transportation coordinator,2026-12-21T00:24:00+01:00,2026-12-21T17:00:00+01:00,5,Transportation manager,OVERRIDDEN,Customer will not accept a later arrival; keep 3PL plan,2026-12-21T00:27:00+01:00,GR-4

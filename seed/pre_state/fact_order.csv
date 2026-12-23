@@ -1,0 +1,3 @@
+order_id,customer_id,ship_to_site_id,origin_site_id,order_type,is_promo,created_ts,planning_cutoff_ts,requested_delivery_ts,source_system,status
+ORD-4500231870,CUST-CRF-PL,PL-WAW-CRF1,NL-RTM-F1,STANDARD,False,2026-12-18T09:10:00+01:00,2026-12-18T18:00:00+01:00,2026-12-22T11:00:00+01:00,SAP,PLANNED
+ORD-4500232055,CUST-CRF-PL,PL-WAW-CRF1,NL-RTM-F1,PROMO,True,2026-12-18T16:22:00+01:00,2026-12-18T18:00:00+01:00,2026-12-22T11:00:00+01:00,SAP,PLANNED

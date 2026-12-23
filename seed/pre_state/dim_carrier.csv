@@ -1,0 +1,5 @@
+carrier_id,carrier_name,carrier_type,is_contracted,tender_cutoff_hours,cancellation_fee_usd,target_share_pct
+CAR-ET-BENELUX,EuroTrans Benelux,3PL,True,24,500,0.4
+CAR-PEP-FLEET-EU,PepsiCo Europe Fleet,OWN_FLEET,True,0,0,0.3
+CAR-TBL,Trans-Baltic Logistics,3PL,True,24,450,0.2
+CAR-EURO-SPOT,Euro Spot Freight,SPOT,False,4,0,0.1

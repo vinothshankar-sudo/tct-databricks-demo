@@ -1,0 +1,8 @@
+message_id,task_id,channel,recipient,subject,body,status,sent_ts
+OUT-EX101-01,TSK-EX101-01,API,TMS,TMS re-plan,"{""load"":""LOAD-WE-9014"",""carrier"":""CAR-PEP-FLEET-EU"",""equipment"":""FLT-NL-0418"",""slot"":""17:00"",""yard"":""B""}",SENT,2026-12-21T00:27:10+01:00
+OUT-EX101-02,TSK-EX101-02,EMAIL,EuroTrans Benelux dispatch,Cancellation: LOAD-WE-9014 15:00 Rotterdam -> Warsaw,Please cancel the 15:00 pickup. Cancellation fee of $500 acknowledged.,SENT,2026-12-21T00:27:20+01:00
+OUT-EX101-03,TSK-EX101-03,SLACK,#pepsi-eurotrans (shared with carrier),Do not roll,"Driver J. de Vries: stand down, load cancelled.",SENT,2026-12-21T00:27:30+01:00
+OUT-EX101-04,TSK-EX101-04,DRIVER_APP,Driver app (SMS if offline),Trip offer,"M. Kowalski: Rotterdam Staging Yard B at 17:00, delivery Carrefour Warsaw. Reply to accept.",SENT,2026-12-21T00:27:40+01:00
+OUT-EX101-05,TSK-EX101-05,TEAMS,Rotterdam Dock Ops shift lead,Loading moved,"Load LOAD-WE-9014 moves from 15:00 (Yard A) to 17:00 (Yard B, door B7).",SENT,2026-12-21T00:27:50+01:00
+OUT-EX101-06,TSK-EX101-06,API,Weather and traffic tools,Route check,"{""route"":""RTM-WAW"",""weather"":""NORMAL"",""traffic_index"":1.0}",SENT,2026-12-21T00:27:60+01:00
+OUT-EX101-07,TSK-EX101-07,EMAIL,A. Nowak + Carrefour Warsaw receiving,Delay notice: Carrefour Warsaw promo,Arrives 2 hours later with all 380 Doritos Nacho Promo Pac cases. EDI and receiving updated; please confirm with Carrefour by 08:00.,SENT,2026-12-21T00:27:70+01:00

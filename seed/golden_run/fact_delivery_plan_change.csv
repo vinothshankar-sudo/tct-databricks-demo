@@ -1,0 +1,2 @@
+change_id,delivery_id,received_ts,field_name,old_value,new_value,source_system,reason,after_plan_freeze
+CHG-0001,DLV-8000551288,2026-12-21T00:09:00+01:00,factory_dispatch_ts,2026-12-21T15:00:00+01:00,2026-12-21T17:00:00+01:00,SAP IDoc,Packing line delayed; promo packs ready 17:00,True

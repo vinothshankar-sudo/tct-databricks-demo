@@ -1,0 +1,17 @@
+event_seq,event_code,event_name,stage,source_system
+1,E1,Order,Scheduling,SAP
+2,E2,Delivery,Scheduling,SAP
+3,E3,Load,Scheduling,ONE Network
+4,E4,Tender requested,Scheduling,ONE Network
+5,E5,Tender accepted,Scheduling,ONE Network
+6,E6,Shipment create,Execution,SAP
+7,E7,Check-in,Execution,SAP
+8,E8,Load start,Execution,SAP
+9,E9,Load end,Execution,SAP
+10,E10,Shipment done,Execution,SAP
+11,E11,Shipment start,Execution,SAP
+12,E12,In transit,Execution,ONE Network
+13,E13,Arrival,Execution,ONE Network
+14,E14,Proof of delivery,Execution,ONE Network
+15,E15,Depart,Execution,ONE Network
+16,E16,Shipment end,Execution,ONE Network

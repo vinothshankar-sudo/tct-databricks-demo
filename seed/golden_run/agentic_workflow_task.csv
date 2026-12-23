@@ -1,0 +1,8 @@
+task_id,workflow_run_id,seq,task_name,channel,target,actor_agent,status,started_ts,completed_ts,result_note
+TSK-EX101-01,WF-EX101-001,1,Re-plan the trip in TMS,API,TMS,Trip scheduling agent,DONE,2026-12-21T00:26:10+01:00,2026-12-21T00:27:10+01:00,"Load LOAD-WE-9014 re-planned to own-fleet van FLT-NL-0418, slot 17:00"
+TSK-EX101-02,WF-EX101-001,2,Cancel the 15:00 EuroTrans truck,EMAIL,EuroTrans Benelux dispatch,Execution agent,DONE,2026-12-21T00:26:20+01:00,2026-12-21T00:27:20+01:00,Cancellation with $500 fee noted
+TSK-EX101-03,WF-EX101-001,3,Stop the EuroTrans driver rolling,SLACK,#pepsi-eurotrans (shared with carrier),Execution agent,DONE,2026-12-21T00:26:30+01:00,2026-12-21T00:27:30+01:00,Driver J. de Vries told not to roll to Rotterdam
+TSK-EX101-04,WF-EX101-001,4,Offer the trip to driver M. Kowalski,DRIVER_APP,Driver app (SMS if offline),Execution agent,DONE,2026-12-21T00:26:40+01:00,2026-12-21T00:27:40+01:00,"Rotterdam Yard B 17:00, Warsaw delivery"
+TSK-EX101-05,WF-EX101-001,5,Move loading to 17:00 at Yard B,TEAMS,Rotterdam Dock Ops shift lead,Inventory & yard agent,DONE,2026-12-21T00:26:50+01:00,2026-12-21T00:27:50+01:00,Yard A 15:00 released; Yard B door B7 booked 17:00
+TSK-EX101-06,WF-EX101-001,6,Check weather and traffic en route,API,Weather and traffic tools,Trip scheduling agent,DONE,2026-12-21T00:26:60+01:00,2026-12-21T00:27:60+01:00,No alarm; traffic normal
+TSK-EX101-07,WF-EX101-001,7,Notify customer service and Carrefour Warsaw,EMAIL,A. Nowak + Carrefour Warsaw receiving,Order capture agent,DONE,2026-12-21T00:26:70+01:00,2026-12-21T00:27:70+01:00,Arrives 2h later with all 380 cases; EDI updated; confirm by 08:00

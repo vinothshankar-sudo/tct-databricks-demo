@@ -1,0 +1,11 @@
+site_id,site_name,site_type,city,country,region,lat,lon,timezone,owner
+NL-RTM-F1,Rotterdam Factory & Warehouse,plant_wh,Rotterdam,NL,Western Europe,51.9244,4.4777,Europe/Amsterdam,PepsiCo
+NL-AMS-W1,Amsterdam Warehouse,dc,Amsterdam,NL,Western Europe,52.3676,4.9041,Europe/Amsterdam,PepsiCo
+PL-WAW-CRF1,Carrefour Warsaw Warehouse,customer_dc,Warsaw,PL,Central Europe,52.2297,21.0122,Europe/Warsaw,Carrefour
+GB-LEI-W1,Leicester Warehouse,plant_wh,Leicester,GB,Western Europe,52.6369,-1.1398,Europe/London,PepsiCo
+GB-BHX-D1,Birmingham DC,dc,Birmingham,GB,Western Europe,52.4862,-1.8904,Europe/London,PepsiCo
+IN-MUM-W1,Mumbai Warehouse,plant_wh,Mumbai,IN,India,19.076,72.8777,Asia/Kolkata,PepsiCo
+IN-BLR-D1,Bengaluru DC,dc,Bengaluru,IN,India,12.9716,77.5946,Asia/Kolkata,PepsiCo
+IN-PNQ-W1,Pune Warehouse,plant_wh,Pune,IN,India,18.5204,73.8567,Asia/Kolkata,PepsiCo
+SA-RUH-W1,Riyadh Warehouse,plant_wh,Riyadh,SA,MENA,24.7136,46.6753,Asia/Riyadh,PepsiCo
+SA-JED-D1,Jeddah DC,dc,Jeddah,SA,MENA,21.4858,39.1925,Asia/Riyadh,PepsiCo

@@ -1,0 +1,2 @@
+customer_id,customer_name,country,primary_ship_to_site_id,account_owner_name,account_owner_email,pepsico_cs_email,otif_fine_usd,otif_grace_minutes,otif_policy_note
+CUST-CRF-PL,Carrefour Warsaw,PL,PL-WAW-CRF1,A. Nowak,a.nowak@carrefour-demo.example,customer.service@pepsico-demo.example,2200,0,OTIF fine per late or short delivery

@@ -1,0 +1,4 @@
+alert_id,rank,finding_type,title,detail,signal_source
+EX-101,1,PRIMARY,Factory delay shared after midnight,380 promo cases moved 15:00 -> 17:00 after the TMS plan freeze,SAP trace
+EX-101,2,CONTRIBUTING,3PL cut-off has passed,EuroTrans cannot move the 15:00 truck same-day; cancelling costs $500,ONE Network trace
+EX-101,3,CONSTRAINT,No spare truck later today,No later Rotterdam -> Warsaw trip on the roster,GTMS trace

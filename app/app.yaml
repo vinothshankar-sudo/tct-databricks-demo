@@ -1,0 +1,11 @@
+# Databricks Apps runtime config. No secrets: the app uses its own service principal.
+command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+env:
+  - name: TCT_CATALOG
+    value: tct_demo
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: 611f911233fa6c9f
+  - name: LAKEBASE_INSTANCE
+    value: tct-demo-db
+  - name: LAKEBASE_DATABASE
+    value: databricks_postgres

@@ -17,6 +17,7 @@ Goal: turn the HTML demo UI into a live demo backed by Databricks Lakebase and U
 | `ddl/02_lakebase_ddl.sql` | Lakebase Postgres DDL, schema `ops` (18 tables) |
 | `ddl/03_gold_kpi_daily.sql` | Gold KPI job: refreshes `gold.kpi_daily` from core facts |
 | `seed/` | 47 CSVs (`pre_state`, `golden_run`, `golden_run_override`) plus `background/` (Phase 2) |
+| `app/` | Databricks App skeleton (FastAPI + SSE). See `app/README.md` |
 | `scripts/` | `generate_hero_seed.py`, `build_kpi_catalog.py`, `generate_background_data.py`, `databricks_sql.py` (run SQL, load background seed) |
 
 Status: Phases 1 and 2 done and loaded in the dev workspace (UC `tct_demo`, Lakebase `tct-demo-db`). See docs/04_phased_plan.md.

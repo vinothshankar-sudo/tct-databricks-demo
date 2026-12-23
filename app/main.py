@@ -231,6 +231,22 @@ def decision(alert_id: str, body: Decision):
     return _guard(lambda: service.decide(repo(), facts_for(alert_id), alert_id, body.role, body.decision, body.reason))
 
 
+class Chat(BaseModel):
+    question: str
+    conversation_id: str | None = None
+
+
+@app.post("/api/chat")
+def chat(body: Chat):
+    """KPI chatbot: proxies the Genie space over tct_demo.gold (ad-hoc questions answered with SQL)."""
+    if not config.GENIE_SPACE_ID:
+        raise HTTPException(503, "GENIE_SPACE_ID is not configured")
+    try:
+        return clients.genie_ask(body.question, body.conversation_id)
+    except Exception as exc:
+        raise HTTPException(502, f"Genie request failed: {exc}")
+
+
 @app.post("/api/sync")
 def sync_to_uc():
     """Copy ops history to the UC agentic tables."""

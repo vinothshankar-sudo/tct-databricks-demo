@@ -17,3 +17,5 @@ env:
     value: tct_demo.traces
   - name: MLFLOW_TRACING_SQL_WAREHOUSE_ID
     value: 611f911233fa6c9f
+  - name: GENIE_SPACE_ID
+    value: 01f1fe9f27381c90863eb5af35716fe7

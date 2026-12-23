@@ -50,3 +50,25 @@ def llm_chat(messages: list[dict]) -> str:
         name=config.LLM_ENDPOINT, max_tokens=200, temperature=0,
         messages=[ChatMessage(role=ChatMessageRole(m["role"]), content=m["content"]) for m in messages])
     return resp.choices[0].message.content or ""
+
+
+def genie_ask(question: str, conversation_id: str | None = None) -> dict:
+    """Ask the TCT Genie space. Returns text, generated SQL and result rows (Genie runs the SQL; figures come from gold)."""
+    w = workspace()
+    if conversation_id:
+        msg = w.genie.create_message_and_wait(config.GENIE_SPACE_ID, conversation_id, question)
+    else:
+        msg = w.genie.start_conversation_and_wait(config.GENIE_SPACE_ID, question)
+    out = {"conversation_id": msg.conversation_id, "message_id": msg.message_id, "status": str(msg.status.value),
+           "text": None, "sql": None, "columns": None, "rows": None}
+    for a in msg.attachments or []:
+        if a.text:
+            out["text"] = a.text.content
+        if a.query:
+            out["sql"] = a.query.query
+            res = w.genie.get_message_attachment_query_result(config.GENIE_SPACE_ID, msg.conversation_id, msg.message_id, a.attachment_id)
+            sr = res.statement_response
+            if sr and sr.result:
+                out["columns"] = [c.name for c in sr.manifest.schema.columns]
+                out["rows"] = sr.result.data_array
+    return out

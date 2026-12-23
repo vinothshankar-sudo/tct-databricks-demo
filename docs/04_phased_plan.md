@@ -42,5 +42,5 @@ Connected to the dev workspace with a CLI OAuth profile (`tct-dev`). Done in `tc
 Regenerate and reload: `python3 scripts/generate_background_data.py`, `python3 scripts/databricks_sql.py load-background`, `python3 scripts/databricks_sql.py run ddl/03_gold_kpi_daily.sql`. Assumptions are listed in the generator header (freight from the assumed hero baseline, new regional carriers and lanes, 0 min grace, targets only where the docs state them).
 
 ## Next steps
-2. Phase 3: app API wired to the UI. Skeleton done (`app/`: health, KPIs from UC, ops from Lakebase, SSE stub, app.yaml). Not yet deployed to the workspace; agents, approval state machine and UI wiring remain.
+2. Phase 3: app API wired to the UI. Skeleton done (`app/`: health, KPIs from UC, ops from Lakebase, SSE stub, app.yaml). Deployed to the dev workspace as app `tct-demo`; agents, approval state machine and UI wiring remain.
 3. Decide on #42 dwell (needs E7/E9 for background loads, which changes the loads-clean header counter) and the order-based KPIs.

@@ -21,6 +21,16 @@ curl localhost:8000/api/health?deep=true
 
 No secrets are stored: locally the SDK uses the CLI OAuth profile, and Lakebase uses a short-lived OAuth database credential.
 
-## Deploy (not done yet)
+## Deploy (done, dev workspace)
 
-`app.yaml` is ready. Deploying creates an app resource in the dev workspace, so confirm first. The app's service principal then needs `USE CATALOG`/`USE SCHEMA`/`SELECT` on `tct_demo`, `CAN USE` on warehouse `611f911233fa6c9f`, and a Lakebase role with grants on schema `ops`.
+App `tct-demo`: https://tct-demo-7474650254111396.aws.databricksapps.com (SSO required; call with an OAuth bearer token).
+
+```bash
+databricks apps create --json @app.json   # resources: sql_warehouse 611f911233fa6c9f CAN_USE, database tct-demo-db CAN_CONNECT_AND_CREATE
+# upload app/ files to /Workspace/Users/<you>/tct-demo-app, then:
+databricks apps deploy tct-demo --source-code-path /Workspace/Users/<you>/tct-demo-app
+```
+
+Grants for the app service principal (client id shown by `databricks apps get tct-demo`):
+- UC: `USE CATALOG` on `tct_demo`, `USE SCHEMA` + `SELECT` on `tct_demo.gold` (widen when agents need more).
+- Lakebase: `GRANT USAGE ON SCHEMA ops` and `GRANT SELECT ON ALL TABLES IN SCHEMA ops` (read only for now).

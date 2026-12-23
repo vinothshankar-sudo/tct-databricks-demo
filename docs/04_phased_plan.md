@@ -8,7 +8,7 @@ Estimated 5-6 weeks.
 | 1 | Data model, DDL and hero seed | Done (this repo) |
 | 2 | Background data (about 5k shipments over 13 weeks: `fact_shipment_actual`, `kpi_target`, `kpi_daily`), calibrated to the UI KPIs (89.6, 92.6, 94.8, 93.6), plus the gold KPI SQL job | Done in dev (UC `tct_demo`): 5,040 loads, 5,625 tenders; gold job `ddl/03_gold_kpi_daily.sql`. KPI #42 dwell and the order-based KPIs are not yet computed |
 | 3 | App API wired to the UI (FastAPI, SSE, demo control) | Not started |
-| 4 | Agents and deterministic tools, Lakebase state machine, human-in-the-loop | Increment 1 done: tools, state machine (approve and OVERRIDDEN), decision/task logging, sync to UC `agentic.*`, 11 tests, verified end to end in dev. LLM orchestration, API endpoints and golden-run replay remain; model choice pending |
+| 4 | Agents and deterministic tools, Lakebase state machine, human-in-the-loop | Done and deployed to `tct-demo`: tools, state machine (approve and OVERRIDDEN), decision/task logging, sync to UC `agentic.*`, supervisor with `databricks-meta-llama-3-3-70b-instruct` (figure guard: any number the LLM writes must come from a tool, else template text), golden-run fallback, API (`/api/demo/*`, `/api/alerts/*`, `/api/stream/{run_id}`, `/api/sync`), 16 tests. Flow: reset, inject, run, simulate, propose, decision. Scenario C computes 27 pallets / 91% (doc UI shows 28 / 92%). MLflow tracing and Genie remain |
 | 5 | Genie chatbot on landing and RCA | Not started |
 | 6 | Hardening, golden-run fallback, rehearsal | Not started |
 

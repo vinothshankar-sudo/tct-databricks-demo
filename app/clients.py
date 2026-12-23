@@ -41,3 +41,12 @@ def lakebase_connection() -> psycopg.Connection:
 def query_ops(statement: str, params: tuple = ()) -> list[dict]:
     with lakebase_connection() as conn:
         return conn.execute(statement, params).fetchall()
+
+
+def llm_chat(messages: list[dict]) -> str:
+    """One chat completion from the configured Databricks Foundation Model endpoint (temperature 0)."""
+    from databricks.sdk.service.serving import ChatMessage, ChatMessageRole
+    resp = workspace().serving_endpoints.query(
+        name=config.LLM_ENDPOINT, max_tokens=200, temperature=0,
+        messages=[ChatMessage(role=ChatMessageRole(m["role"]), content=m["content"]) for m in messages])
+    return resp.choices[0].message.content or ""

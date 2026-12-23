@@ -53,6 +53,26 @@ class MemoryRepo:
         self.scenarios, self.decision_rows, self.runs, self.tasks, self.outbox = {}, [], {}, {}, []
         self.values, self.audit_log, self.guardrails = {}, [], {}
         self.plan_writes = 0
+        self.run_rows, self.msgs, self.findings, self.evidence = {}, [], [], []
+
+    def clear_analysis(self, alert_id):
+        self.scenarios = {k: v for k, v in self.scenarios.items() if v["alert_id"] != alert_id}
+        self.run_rows, self.msgs, self.findings, self.evidence = {}, [], [], []
+
+    def insert_run(self, r):
+        self.run_rows[r["run_id"]] = dict(r)
+
+    def update_run(self, i, **f):
+        self.run_rows[i].update(f)
+
+    def insert_message(self, r):
+        self.msgs.append(dict(r))
+
+    def insert_finding(self, r):
+        self.findings.append(dict(r))
+
+    def insert_evidence(self, r):
+        self.evidence.append(dict(r))
 
     def transaction(self):
         from contextlib import nullcontext
@@ -111,7 +131,8 @@ class MemoryRepo:
 def repo(facts):
     r = MemoryRepo(facts["alert"])
     r.guardrails["GR-4"] = next(g for g in seeding.read_csv("pre_state/dim_guardrail.csv") if g["guardrail_id"] == "GR-4")
-    for s in tools.compute_scenarios(facts):
+    r.facts_scenarios = tools.compute_scenarios(facts)
+    for s in r.facts_scenarios:
         r.upsert_scenario(s)
     return r
 

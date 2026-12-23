@@ -1,0 +1,7 @@
+carrier_id,carrier_name,carrier_type,is_contracted,tender_cutoff_hours,cancellation_fee_usd,target_share_pct
+CAR-IN-3PL-A,India 3PL A,3PL,True,24,,0.5
+CAR-IN-FLEET,PepsiCo India Fleet,OWN_FLEET,True,0,,0.3
+CAR-IN-3PL-B,India 3PL B,3PL,True,24,,0.2
+CAR-MENA-3PL-A,MENA 3PL A,3PL,True,24,,0.5
+CAR-MENA-FLEET,PepsiCo MENA Fleet,OWN_FLEET,True,0,,0.3
+CAR-MENA-3PL-B,MENA 3PL B,3PL,True,24,,0.2

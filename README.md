@@ -15,9 +15,10 @@ Goal: turn the HTML demo UI into a live demo backed by Databricks Lakebase and U
 |---|---|
 | `ddl/01_uc_ddl.sql` | Unity Catalog Delta DDL (38 tables, 3 views) |
 | `ddl/02_lakebase_ddl.sql` | Lakebase Postgres DDL, schema `ops` (18 tables) |
-| `seed/` | 47 CSVs: `pre_state`, `golden_run`, `golden_run_override` |
-| `scripts/` | `generate_hero_seed.py`, `build_kpi_catalog.py` |
+| `ddl/03_gold_kpi_daily.sql` | Gold KPI job: refreshes `gold.kpi_daily` from core facts |
+| `seed/` | 47 CSVs (`pre_state`, `golden_run`, `golden_run_override`) plus `background/` (Phase 2) |
+| `scripts/` | `generate_hero_seed.py`, `build_kpi_catalog.py`, `generate_background_data.py`, `databricks_sql.py` (run SQL, load background seed) |
 
-Status: Phase 1 (data model and hero seed) done. Not yet run in Databricks: workspace access is pending.
+Status: Phases 1 and 2 done and loaded in the dev workspace (UC `tct_demo`, Lakebase `tct-demo-db`). See docs/04_phased_plan.md.
 
 Regenerate the seeds with `python3 scripts/generate_hero_seed.py [YYYY-MM-DD]`. The KPI catalogue needs python-docx and the source KPI Word document (not in this repo).

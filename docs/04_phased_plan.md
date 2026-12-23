@@ -4,9 +4,9 @@ Estimated 5-6 weeks.
 
 | Phase | Scope | Status |
 |---|---|---|
-| 0 | Confirm workspace, Lakebase, model and agent stack | Blocked: workspace login not completed |
+| 0 | Confirm workspace, Lakebase, model and agent stack | Workspace, UC catalog `tct_demo`, warehouse and Lakebase `tct-demo-db` confirmed; model and agent stack still open |
 | 1 | Data model, DDL and hero seed | Done (this repo) |
-| 2 | Background data (about 5k shipments over 13 weeks: `fact_shipment_actual`, `kpi_target`, `kpi_daily`), calibrated to the UI KPIs (89.6, 92.6, 94.8, 93.6), plus the gold KPI SQL job | Not started |
+| 2 | Background data (about 5k shipments over 13 weeks: `fact_shipment_actual`, `kpi_target`, `kpi_daily`), calibrated to the UI KPIs (89.6, 92.6, 94.8, 93.6), plus the gold KPI SQL job | Done in dev (UC `tct_demo`): 5,040 loads, 5,625 tenders; gold job `ddl/03_gold_kpi_daily.sql`. KPI #42 dwell and the order-based KPIs are not yet computed |
 | 3 | App API wired to the UI (FastAPI, SSE, demo control) | Not started |
 | 4 | Agents and deterministic tools, Lakebase state machine, human-in-the-loop | Not started |
 | 5 | Genie chatbot on landing and RCA | Not started |
@@ -29,10 +29,18 @@ Estimated 5-6 weeks.
 - Later: Apps deploy rights, Model Serving access, a Genie space.
 
 ## Connection status
-The Databricks CLI was installed and OAuth login was attempted. The macOS Keychain refused the token, and the browser sign-in timed out. Not connected yet. Nothing has been created in the workspace.
+Connected to the dev workspace with a CLI OAuth profile (`tct-dev`). Done in `tct_demo`: UC DDL (38 tables, 3 views), `seed/pre_state` loaded (row counts verified), Lakebase instance `tct-demo-db` with schema `ops` (18 tables), and the Phase 2 background data and gold KPI job (see below).
+
+## Phase 2 result (computed from `gold.kpi_daily`, region All, 13 weeks to 2026-12-20)
+| KPI | Computed | UI value |
+|---|---|---|
+| Carrier acceptance (#4) | 89.6% (5,040 / 5,625 tenders) | 89.6% |
+| Tender on-time (#3) | 92.6% (4,667 / 5,040 first tenders) | 92.6% |
+| OTD (#40) | 94.8% (4,778 / 5,040) | 94.8% |
+| On-time dispatch (#41) | 93.6% (4,717 / 5,040) | 93.6% |
+
+Regenerate and reload: `python3 scripts/generate_background_data.py`, `python3 scripts/databricks_sql.py load-background`, `python3 scripts/databricks_sql.py run ddl/03_gold_kpi_daily.sql`. Assumptions are listed in the generator header (freight from the assumed hero baseline, new regional carriers and lanes, 0 min grace, targets only where the docs state them).
 
 ## Next steps
-1. Complete the Databricks login (plaintext token cache or a personal access token).
-2. List warehouses, catalogs and Lakebase instances; confirm names.
-3. Run the UC and Lakebase DDL, load `seed/pre_state`, verify row counts.
-4. Build Phase 2 background data.
+2. Phase 3: app API wired to the UI.
+3. Decide on #42 dwell (needs E7/E9 for background loads, which changes the loads-clean header counter) and the order-based KPIs.
